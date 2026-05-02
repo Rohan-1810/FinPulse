@@ -1,0 +1,222 @@
+:root {
+    --bg-main: #0f172a; /* Dark Slate */
+    --bg-surface: #1e293b;
+    --bg-surface-hover: #334155;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --neon-green: #10b981;
+    --neon-red: #ef4444;
+    --neon-blue: #3b82f6;
+    
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --row-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo-accent {
+    color: var(--neon-blue);
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+input, select {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--neon-blue);
+}
+
+.stats {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.data-engine {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* CSS Grid layout for table rows and headers */
+.data-header, .data-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr 3fr;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.data-header {
+    height: 40px;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.virtual-scroller {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    contain: strict; /* Hints to browser that this container is isolated */
+    will-change: scroll-position;
+}
+
+/* Scrollbar Styling for Bloomberg Vibe */
+.virtual-scroller::-webkit-scrollbar {
+    width: 10px;
+}
+.virtual-scroller::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+.virtual-scroller::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 5px;
+}
+.virtual-scroller::-webkit-scrollbar-thumb:hover {
+    background: var(--bg-surface-hover);
+}
+
+.virtual-spacer {
+    /* Height will be set by JS dynamically */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+}
+
+.virtual-viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* We don't use transform here, we position children absolutely */
+}
+
+.data-row {
+    height: var(--row-height);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    position: absolute;
+    width: 100%;
+    left: 0;
+    transition: background-color 0.1s;
+    cursor: pointer;
+    will-change: transform;
+}
+
+.data-row:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+.col {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 1rem;
+}
+
+.col-symbol {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.col-symbol .sub-name {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: normal;
+}
+
+.col-price {
+    font-size: 1.1rem;
+    transition: color 0.1s;
+}
+
+.col-change {
+    font-weight: bold;
+}
+
+.positive {
+    color: var(--neon-green);
+}
+
+.negative {
+    color: var(--neon-red);
+}
+
+.flash-up {
+    color: var(--neon-green) !important;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.flash-down {
+    color: var(--neon-red) !important;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.col-sparkline {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-right: 0;
+}
+
+canvas {
+    width: 100%;
+    height: 40px;
+    display: block;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPulse | Fintech Data Engine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Controls -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-accent">Fin</span>Pulse
+            </div>
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search Symbol (e.g. BTC)...">
+                </div>
+                <div class="filter-box">
+                    <select id="marketCapFilter">
+                        <option value="all">All Market Caps</option>
+                        <option value="mega">Mega Cap (> $100B)</option>
+                        <option value="large">Large Cap ($10B - $100B)</option>
+                        <option value="mid">Mid Cap ($2B - $10B)</option>
+                        <option value="small">Small Cap (< $2B)</option>
+                    </select>
+                </div>
+                <div class="stats">
+                    <span id="rowCount">10000</span> assets
+                </div>
+            </div>
+        </header>
+
+        <!-- Data Table Container -->
+        <main class="data-engine">
+            <!-- Table Header (CSS Grid) -->
+            <div class="data-header">
+                <div class="col col-symbol">Asset</div>
+                <div class="col col-price">Price (USD)</div>
+                <div class="col col-change">24h Change</div>
+                <div class="col col-marketcap">Market Cap</div>
+                <div class="col col-sparkline">Price Action (24h)</div>
+            </div>
+
+            <!-- Virtual Scroll Container -->
+            <div class="virtual-scroller" id="virtualScroller">
+                <!-- A spacer div will force the scrollbar to the true height -->
+                <div class="virtual-spacer" id="virtualSpacer"></div>
+                <!-- The viewport where nodes are rendered and recycled -->
+                <div class="virtual-viewport" id="virtualViewport"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data-engine.js"></script>
+    <script src="js/sparkline.js"></script>
+    <script src="js/virtual-scroller.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
